@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마리모반 마음정원</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap');
+:root{--forest:#315b45;--leaf:#648b68;--mint:#dcebd9;--cream:#fbf8ed;--paper:#fffdf6;--ink:#34483a;--muted:#849487;--line:#e5eadc;--gold:#e6c77b}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:'Gowun Dodum',sans-serif;background:#edf3e9;background-image:radial-gradient(#c8dbc4 1px,transparent 1px);background-size:23px 23px}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.shell{max-width:1050px;margin:0 auto;padding:20px 18px 55px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 14px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--forest);font-family:'Jua';font-size:21px}
+.brand-mark{width:43px;height:43px;border-radius:50%;background:linear-gradient(145deg,#a9d29e,#5f936d);display:grid;place-items:center;font-size:25px;box-shadow:inset -5px -6px 10px #477c5744,0 4px 10px #315b4522}
+.music{background:#fffdf2;color:#537456;border:1px solid #dce7d6;border-radius:30px;padding:10px 14px;font-size:13px;box-shadow:0 3px 10px #315b4510}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:34px 28px 30px;background:linear-gradient(120deg,#dcebd8,#f6f2df 70%,#e5efdc);border:1px solid #d5e4d1;box-shadow:0 12px 30px #315b4510}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:#ffffff45;right:-50px;top:-90px}
+.hero-inner{position:relative;z-index:1;max-width:650px}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#65866a;font-weight:bold}
+h1{font-family:'Jua';font-size:clamp(32px,6vw,49px);line-height:1.2;color:#315b45;margin:10px 0}
+.hero p{margin:8px 0 0;color:#58745c;line-height:1.8;font-size:15px}
+.hero-art{position:absolute;right:7%;bottom:-3px;font-size:clamp(70px,12vw,120px);filter:drop-shadow(0 8px 7px #315b4522)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.pill{font-size:12px;background:#ffffffa8;color:#55745a;padding:7px 11px;border-radius:20px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 12px;scrollbar-width:none}
+.tabs button{white-space:nowrap;background:#fdfcf5;color:#718271;border:1px solid #e2e9dd;border-radius:24px;padding:11px 16px;font-size:13px}
+.tabs button.active{background:var(--forest);color:white;border-color:var(--forest);box-shadow:0 4px 10px #315b4522}
+.panel{display:none}.panel.active{display:block}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:15px 2px}
+h2{font-family:'Jua';font-size:24px;color:var(--forest);margin:0}
+.sub{font-size:12px;color:var(--muted);margin-top:5px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:0 6px 18px #315b4509}
+.write-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,textarea,select{width:100%;border:1px solid #dfe7da;background:#fff;border-radius:12px;padding:12px;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:#8daf8d;box-shadow:0 0 0 3px #dcebd9}
+textarea{min-height:105px;resize:vertical;line-height:1.6}
+.full{grid-column:1/-1}
+.btn{background:var(--forest);color:white;padding:11px 17px;border-radius:12px;font-size:13px}
+.btn.soft{background:#e9f1e5;color:#456b4c}
+.btn.gold{background:#f4e9c8;color:#78602c}
+.btn.small{padding:7px 11px;font-size:12px}
+.form-note{font-size:11px;color:#879487;line-height:1.6;margin:9px 0 0}
+.posts{display:grid;gap:12px;margin-top:14px}
+.post{background:#fffdf7;border:1px solid #e4eadf;border-radius:18px;padding:17px}
+.post-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tag{font-size:11px;padding:5px 9px;border-radius:20px;background:#edf4e9;color:#648268}
+.tag.done{background:#f5edcf;color:#8b7133}
+.post h3{font-size:17px;margin:12px 0 7px;color:#395c43}
+.post-body{white-space:pre-wrap;line-height:1.7;font-size:14px;color:#596b5b}
+.meta{font-size:11px;color:#9aa596}
+.post-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.comments{margin-top:13px;padding-top:12px;border-top:1px dashed #dfe7d9}
+.comment{font-size:13px;line-height:1.6;padding:8px 10px;margin:6px 0;background:#f2f6ee;border-radius:10px}
+.comment b{color:#527658}
+.comment-form{display:grid;grid-template-columns:120px 1fr auto;gap:7px;margin-top:10px}
+.comment-form input{padding:9px;font-size:12px}
+.empty{text-align:center;padding:30px 12px;color:#899889;font-size:13px;line-height:1.8}
+.empty .big{font-size:35px;display:block;margin-bottom:8px}
+.note-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.note{background:#fff8df;border:1px solid #f0e7c9;border-radius:16px;padding:16px;min-height:112px;position:relative}
+.note:before{content:"✦";position:absolute;right:13px;top:10px;color:#d7bd76}
+.note p{font-size:14px;line-height:1.7;margin:8px 0;color:#655d48;white-space:pre-wrap}
+.note small{font-size:11px;color:#a18d5e}
+.tree-card{text-align:center;padding:25px 15px}
+.tree{font-size:clamp(100px,20vw,170px);line-height:1.2;filter:drop-shadow(0 7px 4px #315b4520);transition:.3s}
+.tree-title{font-family:'Jua';font-size:22px;color:var(--forest);margin:8px}
+.progress{height:10px;background:#e9eee4;border-radius:20px;max-width:340px;margin:15px auto;overflow:hidden}
+.progress span{height:100%;display:block;background:linear-gradient(90deg,#9fc58c,#4f805c);border-radius:20px;transition:width .4s}
+.footer{text-align:center;color:#94a092;font-size:11px;margin-top:25px;line-height:1.8}
+.modal-back{position:fixed;inset:0;background:#1c352c77;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.modal-back.show{display:flex}.modal{max-width:450px;width:100%;background:#fffdf6;border-radius:22px;padding:22px;box-shadow:0 20px 70px #14271f55}
+.modal h3{font-family:'Jua';color:var(--forest);font-size:22px;margin:0 0 12px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:13px}
+@media(max-width:620px){.shell{padding:13px 12px 35px}.hero{padding:26px 20px 24px}.hero-art{right:2%;opacity:.55}.hero-inner{max-width:85%}.write-grid{grid-template-columns:1fr}.full{grid-column:auto}.note-grid{grid-template-columns:1fr}.comment-form{grid-template-columns:1fr 1fr}.comment-form button{grid-column:1/-1}.section-head{align-items:start;flex-direction:column}.brand{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">🌿</span> 마리모반 마음정원</div>
+    <button class="music" id="musicBtn" onclick="toggleMusic()">♫ 배경음 켜기</button>
+  </header>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">MARIMO CLASS · LITTLE GARDEN</div>
+      <h1>마음이 쉬어가는<br>우리들의 작은 정원</h1>
+      <p>말하지 못했던 고민도, 전하고 싶었던 응원도<br>이곳에서는 편하게 놓아두어도 괜찮아.</p>
+      <div class="pills"><span class="pill">익명으로 고민하기</span><span class="pill">서로에게 응원 보내기</span><span class="pill">함께 자라는 마음</span></div>
+    </div>
+    <div class="hero-art">🫧🌱</div>
+  </section>
+  <nav class="tabs">
+    <button class="active" data-tab="worry">🌱 고민 나누기</button>
+    <button data-tab="letters">💌 비밀 응원쪽지</button>
+    <button data-tab="archive">📚 고민 보관함</button>
+    <button data-tab="tree">🌳 마음 나무</button>
+  </nav>
+
+  <section class="panel active" id="worry">
+    <div class="section-head"><div><h2>마음속 고민 꺼내놓기</h2><div class="sub">이름은 공개되지 않아. 편하게 이야기해 줘.</div></div></div>
+    <div class="card">
+      <div class="write-grid">
+        <input id="wTitle" placeholder="고민 제목을 적어 줘">
+        <select id="wCategory"><option>친구 관계</option><option>학교생활</option><option>가족</option><option>공부</option><option>나 자신</option><option>기타</option></select>
+        <textarea class="full" id="wBody" placeholder="어떤 일이 있었는지 천천히 적어 봐."></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn" onclick="addWorry()">고민 정원에 놓기 🌱</button></div>
+      <p class="form-note">※ 친구의 실명, 연락처 등 개인정보는 적지 말아 줘. 위험하거나 누군가 다치는 일은 선생님께 직접 알려야 해.</p>
+    </div>
+    <div class="section-head"><div><h2>친구들의 고민</h2><div class="sub">익명으로 읽고 따뜻한 댓글을 남겨 줘.</div></div><span class="meta" id="activeCount"></span></div>
+    <div class="posts" id="activePosts"></div>
+  </section>
+
+  <section class="panel" id="letters">
+    <div class="section-head"><div><h2>비밀 응원 우체통</h2><div class="sub">누군가에게 전하고 싶은 따뜻한 말을 남겨 봐.</div></div></div>
+    <div class="card">
+      <textarea id="letterBody" placeholder="예: 오늘 네가 먼저 인사해 줘서 고마웠어."></textarea>
+      <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn gold" onclick="addLetter()">익명으로 쪽지 보내기 💌</button></div>
+      <p class="form-note">쪽지에는 이름을 쓰지 않아도 돼. 모두가 함께 읽는 응원 게시판이야.</p>
+    </div>
+    <div class="note-grid" id="lettersList"></div>
+  </section>
+
+  <section class="panel" id="archive">
+    <div class="section-head"><div><h2>해결된 고민 보관함</h2><div class="sub">우리의 마음이 한 뼘 자란 순간들.</div></div></div>
+    <div class="posts" id="archivePosts"></div>
+  </section>
+
+  <section class="panel" id="tree">
+    <div class="section-head"><div><h2>우리 반 마음 나무</h2><div class="sub">작은 위로와 응원이 모여 정원을 키워.</div></div></div>
+    <div class="card tree-card">
+      <div class="tree" id="treeEmoji">🌱</div>
+      <div class="tree-title" id="treeTitle">작은 새싹</div>
+      <div class="sub" id="treeDesc">첫 번째 따뜻한 마음을 기다리고 있어.</div>
+      <div class="progress"><span id="treeProgress" style="width:0%"></span></div>
+      <div class="meta" id="treeCount">응원과 공감 0개</div>
+      <p class="form-note">고민에 달린 댓글과 응원 쪽지가 쌓일수록 마음 나무가 자라요.</p>
+    </div>
+  </section>
+  <div class="footer">🌿 마리모반 마음정원 · 서로의 마음을 소중히 다루어요.<br>이 페이지의 내용은 현재 사용 중인 브라우저에 저장됩니다.</div>
+</div>
+
+<div class="modal-back" id="modal">
+ <div class="modal">
+  <h3>고민을 해결했나요? 🌼</h3>
+  <p style="font-size:14px;line-height:1.7;color:#657665">해결 완료를 누르면 이 고민은 보관함으로 옮겨져요. 이 브라우저에서 작성한 고민을 관리할 수 있어요.</p>
+  <div class="modal-actions"><button class="btn soft" onclick="closeModal()">취소</button><button class="btn" id="confirmDone">해결 완료</button></div>
+ </div>
+</div>
+<script>
+const KEY='marimo_garden_v1';
+let data=loadData(), pendingDone=null;
+function loadData(){try{return JSON.parse(localStorage.getItem(KEY))||{worries:[],letters:[]}}catch(e){return {worries:[],letters:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateText(t){return new Date(t).toLocaleDateString('ko-KR',{month:'long',day:'numeric'})}
+function addWorry(){
+ const title=document.getElementById('wTitle').value.trim(),body=document.getElementById('wBody').value.trim();
+ if(!title||!body){alert('고민 제목과 내용을 모두 적어 줘.');return}
+ data.worries.unshift({id:Date.now()+Math.random(),title,body,category:document.getElementById('wCategory').value,created:Date.now(),done:false,comments:[]});
+ document.getElementById('wTitle').value='';document.getElementById('wBody').value='';save();
+}
+function addComment(id){
+ const n=document.getElementById('name-'+id).value.trim(),v=document.getElementById('comment-'+id).value.trim();
+ if(!n||!v){alert('별명과 댓글을 모두 적어 줘.');return}
+ const w=data.worries.find(x=>x.id===id);if(!w)return;
+ w.comments.push({name:n,body:v,created:Date.now()});save();
+}
+function askDone(id){pendingDone=id;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show');pendingDone=null}
+document.getElementById('confirmDone').onclick=()=>{let w=data.worries.find(x=>x.id===pendingDone);if(w)w.done=true;closeModal();save()}
+function addLetter(){let v=document.getElementById('letterBody').value.trim();if(!v){alert('응원 쪽지 내용을 적어 줘.');return}data.letters.unshift({body:v,created:Date.now()});document.getElementById('letterBody').value='';save()}
+function postHTML(w,archived=false){
+ const comments=(w.comments||[]).map(c=>`<div class="comment"><b>${esc(c.name)}</b> <span class="meta">· ${dateText(c.created)}</span><br>${esc(c.body)}</div>`).join('');
+ return `<article class="post"><div class="post-top"><span class="tag ${w.done?'done':''}">${w.done?'🌼 해결 완료':esc(w.category)}</span><span class="meta">${dateText(w.created)}</span></div><h3>${esc(w.title)}</h3><div class="post-body">${esc(w.body)}</div><div class="post-actions"><span class="meta">익명으로 작성됨 · 댓글 ${(w.comments||[]).length}개</span>${!w.done?`<button class="btn soft small" onclick="askDone(${w.id})">해결 완료하기</button>`:''}</div><div class="comments">${comments||'<div class="meta">첫 번째 응원 댓글을 기다리고 있어요.</div>'}${!w.done?`<div class="comment-form"><input id="name-${w.id}" maxlength="12" placeholder="이름 또는 별명"><input id="comment-${w.id}" maxlength="300" placeholder="따뜻한 댓글 남기기"><button class="btn small" onclick="addComment(${w.id})">등록</button></div>`:''}</div></article>`;
+}
+function render(){
+ const active=data.worries.filter(w=>!w.done),done=data.worries.filter(w=>w.done);
+ document.getElementById('activeCount').textContent=`고민 ${active.length}개`;
+ document.getElementById('activePosts').innerHTML=active.length?active.map(w=>postHTML(w)).join(''):'<div class="card empty"><span class="big">🍃</span>아직 등록된 고민이 없어요.<br>첫 번째 이야기를 들려줄래요?</div>';
+ document.getElementById('archivePosts').innerHTML=done.length?done.map(w=>postHTML(w,true)).join(''):'<div class="card empty"><span class="big">📚</span>아직 해결된 고민이 없어요.<br>함께 고민을 나누다 보면 이곳이 채워질 거예요.</div>';
+ document.getElementById('lettersList').innerHTML=data.letters.length?data.letters.map(l=>`<div class="note"><small>익명의 친구가 보낸 쪽지 · ${dateText(l.created)}</small><p>${esc(l.body)}</p></div>`).join(''):'<div class="card empty" style="grid-column:1/-1"><span class="big">💌</span>우체통이 비어 있어요.<br>첫 번째 응원 쪽지를 남겨 주세요.</div>';
+ let count=data.letters.length+data.worries.reduce((s,w)=>s+(w.comments||[]).length,0),level=count>=20?3:count>=10?2:count>=4?1:0;
+ const trees=[['🌱','작은 새싹','따뜻한 마음이 움트기 시작했어요.'],['🌿','초록 잎이 났어요','우리 반의 마음이 자라고 있어요.'],['🌳','든든한 마음 나무','서로를 생각하는 마음이 풍성해졌어요.'],['🌳🌼','꽃이 피는 마음정원','우리 반에 다정함이 가득 피어났어요!']];
+ document.getElementById('treeEmoji').textContent=trees[level][0];document.getElementById('treeTitle').textContent=trees[level][1];document.getElementById('treeDesc').textContent=trees[level][2];document.getElementById('treeCount').textContent=`응원과 댓글 ${count}개`;document.getElementById('treeProgress').style.width=(count>=20?100:(count% (level===0?4:level===1?6:10))/(level===0?4:level===1?6:10)*100)+'%';
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+/* Original gentle ambient music synthesized in-browser; starts only after a click. */
+let audioCtx=null,master=null,musicTimer=null,musicOn=false,step=0;
+function playChord(){
+ if(!audioCtx||!musicOn)return;
+ const chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];
+ const chord=chords[Math.floor(step/4)%chords.length],freq=chord[step%3];
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(0,audioCtx.currentTime);gain.gain.linearRampToValueAtTime(.035,audioCtx.currentTime+.4);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+2.8);
+ osc.connect(gain);gain.connect(master);osc.start();osc.stop(audioCtx.currentTime+3);step++;
+}
+async function toggleMusic(){
+ if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){alert('이 브라우저에서는 배경 음악을 지원하지 않아요.');return}audioCtx=new AC();master=audioCtx.createGain();master.gain.value=.45;master.connect(audioCtx.destination)}
+ if(audioCtx.state==='suspended')await audioCtx.resume();
+ musicOn=!musicOn;
+ if(musicOn){playChord();musicTimer=setInterval(playChord,700);document.getElementById('musicBtn').textContent='♫ 배경음 끄기'}
+ else{clearInterval(musicTimer);document.getElementById('musicBtn').textContent='♫ 배경음 켜기'}
+}
+render();
+</script>
+</body>
+</html>
